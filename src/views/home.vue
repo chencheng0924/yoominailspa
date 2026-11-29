@@ -1,201 +1,266 @@
+<script setup>
+import { onMounted } from 'vue'
+import { Splide, SplideSlide } from '@splidejs/vue-splide'
+import img47 from '@/assets/img/newJpg/WechatIMG47.jpg'
+import img69 from '@/assets/img/newJpg/WechatIMG69.jpg'
+import img70 from '@/assets/img/newJpg/WechatIMG70.jpg'
+import img71 from '@/assets/img/newJpg/WechatIMG71.jpg'
+import img72 from '@/assets/img/newJpg/WechatIMG72.jpg'
+import img73 from '@/assets/img/newJpg/WechatIMG73.jpg'
+import img74 from '@/assets/img/newJpg/WechatIMG74.jpg'
+import img75 from '@/assets/img/newJpg/WechatIMG75.jpg'
+import img76 from '@/assets/img/newJpg/WechatIMG76.jpg'
+import img77 from '@/assets/img/newJpg/WechatIMG77.jpg'
+import img78 from '@/assets/img/newJpg/WechatIMG78.jpg'
+import img79 from '@/assets/img/newJpg/WechatIMG79.jpg'
+
+const priceLists = [
+  { src: img76, alt: 'Yoomi price list for body treatment, head spa, facial, and special combos' },
+  { src: img77, alt: 'Price details for body treatment and signature head spa' },
+  { src: img78, alt: 'Price details for detox head spa, follicle therapy, and signature facial' },
+  { src: img79, alt: 'Price details for hydrolifting and collagen facials' },
+]
+
+const lookbook = [
+  { src: img69, alt: 'Pink and lime nail art' },
+  { src: img70, alt: 'Neutral glazed manicure' },
+  { src: img71, alt: 'Black floral nail art' },
+  { src: img72, alt: 'Graphic manicure with an eight-ball nail' },
+  { src: img73, alt: 'Red, black, and animal-print nail art' },
+  { src: img74, alt: 'Nail art photographed over a speckled cup' },
+  { src: img75, alt: 'Pink chrome manicure' },
+]
+
+const photos = [
+  { src: img47, alt: 'Yoomi Nail and Spa storefront' },
+  ...lookbook,
+  ...priceLists,
+]
+
+onMounted(() => {
+  const root = document.querySelector('.splide')
+  if (root) root.tabIndex = 0
+})
+
+const carouselOptions = {
+  type: 'loop',
+  perPage: 1,
+  gap: '24px',
+  arrows: true,
+  pagination: true,
+  keyboard: true,
+  autoplay: true,
+  interval: 4500,
+  pauseOnHover: true,
+  pauseOnFocus: true,
+  reducedMotion: {
+    autoplay: false,
+    speed: 0,
+  },
+}
+</script>
+
 <template>
-  <div>
-    <section id="HOME" class="hero">
-      <img src="@/assets/img/newJpg/WechatIMG75.jpg" alt="Pink chrome manicure">
-      <div class="hero__copy">
-        <h1>Yoomi Nail Spa</h1>
-        <p>Hands, feet, and a quieter hour.</p>
+  <div class="page">
+    <section id="HOME" class="intro">
+      <h1>Yoomi Nail &amp; Spa</h1>
+      <p>
+        Escape the everyday at Yoomi Nail &amp; Spa, a tranquil sanctuary dedicated to your well-being. Nestled in Scarsdale, our salon provides a luxurious and rejuvenating experience. We pride ourselves on creating a serene atmosphere where you can relax and be pampered. Our skilled professionals are committed to using high-quality products to deliver exceptional results, ensuring every visit leaves you feeling refreshed and beautiful. Discover the perfect blend of elegance and tranquility for your hands and feet at our premier nail salon.
+      </p>
+    </section>
+
+    <section id="SERVICE" class="service" aria-label="Service">
+      <h2>Service</h2>
+      <figure v-for="item in priceLists" :key="item.src">
+        <img :src="item.src" :alt="item.alt">
+      </figure>
+    </section>
+
+    <section id="LOOKBOOK" class="lookbook" aria-label="Lookbook">
+      <h2>Lookbook</h2>
+      <div class="lookbook__grid">
+        <img v-for="item in lookbook" :key="item.src" :src="item.src" :alt="item.alt">
       </div>
     </section>
 
-    <section id="ABOUT" class="intro">
-      <h2>Yoomi Nail Spa</h2>
-      <p>Manicures and pedicures are the center of a visit. Color, shape, and nail care are chosen with you at the chair, then finished without a rush.</p>
-      <p>The studio also holds time for soothing hand and foot care. A longer visit can pair nail work with a quiet break for tired hands.</p>
-      <p>Waxing and brow shaping can be added to this list once the studio's own menu is ready. Each service will keep its real duration and price.</p>
-      <p>Call 646-379-9995 to ask for a time, or stop by 133-55 Roosevelt Ave, 2nd floor, Flushing, NY 11354.</p>
-    </section>
-
-    <section class="band" aria-label="Studio photos">
-      <img src="@/assets/img/newJpg/WechatIMG69.jpg" alt="Pink and lime nail art">
-      <img src="@/assets/img/newJpg/WechatIMG70.jpg" alt="Neutral glazed manicure">
-      <img src="@/assets/img/newJpg/WechatIMG71.jpg" alt="Black floral nail art">
-      <img src="@/assets/img/newJpg/WechatIMG72.jpg" alt="Graphic manicure">
-      <img src="@/assets/img/newJpg/WechatIMG73.jpg" alt="Red and black nail art">
-      <img src="@/assets/img/newJpg/WechatIMG74.jpg" alt="Nail art over a speckled cup">
-    </section>
-
-    <section id="CARE" class="care">
-      <div class="care__copy">
-        <h2>Care, at your pace</h2>
-        <p>Stations stay clean, and the appointment is yours from start to finish. Service names, timing, and prices will replace this note when the menu is final.</p>
-      </div>
-      <img src="@/assets/img/newJpg/WechatIMG47.jpg" alt="Yoomi Nail and Spa storefront">
+    <section class="care" aria-labelledby="care-title">
+      <h2 id="care-title">Tailored Expert Care</h2>
+      <p>
+        Our therapists are professional and certified massage therapists. Leave your stress and pain at the door and step out our spa with a new refresh you!
+      </p>
+      <Splide :options="carouselOptions" aria-label="All studio photos">
+        <SplideSlide v-for="item in photos" :key="item.src">
+          <img :src="item.src" :alt="item.alt">
+        </SplideSlide>
+      </Splide>
     </section>
   </div>
 </template>
 
 <style lang="scss" scoped>
-.hero {
-  position: relative;
-  height: 808px;
-  background: #000000;
-  overflow: hidden;
+.page {
+  background: #ffffff;
+  color: #3b302a;
+}
 
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center center;
-  }
-
-  &__copy {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 0 24px;
-    text-align: center;
-    color: #ffffff;
-  }
-
+.intro,
+.service,
+.lookbook,
+.care {
   h1,
-  p {
-    margin: 0;
-    font-family: var(--display-font), "Playfair Display", serif;
+  h2 {
+    margin: 0 0 28px;
+    color: #3b302a;
+    font-family: "Playfair Display", serif;
     font-weight: 700;
-  }
-
-  h1 {
-    max-width: 1006px;
-    font-size: clamp(36px, 5.5vw, 79px);
+    letter-spacing: normal;
     line-height: 1.4;
+    text-align: center;
   }
 
   p {
-    font-size: 28px;
-    line-height: 1.4;
+    margin: 0 auto;
+    color: #3b302a;
+    font-family: var(--body-font), "Montserrat", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: normal;
+    line-height: 22.4px;
   }
 }
 
 .intro {
   max-width: 975px;
   margin: 0 auto;
-  padding: 135px 24px 106px;
+  padding: 96px 24px 72px;
 
-  h2 {
-    margin: 0 0 42px;
-    color: #000000;
-    font-family: var(--display-font), "Playfair Display", serif;
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.34;
+  h1 {
+    font-size: clamp(36px, 5vw, 56px);
   }
 
   p {
-    margin: 0 0 22px;
-    color: #000000;
-    font-family: "InriaSans", "Noto Sans", sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 22.4px;
+    max-width: 760px;
   }
 }
 
-.band {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  width: min(1360px, calc(100% - 80px));
-  margin: 0 auto;
-  padding: 48px;
-  background: rgba(232, 192, 179, 0.34);
+.service {
+  padding: 48px 24px 72px;
+
+  h2 {
+    font-size: 40px;
+  }
+
+  figure {
+    max-width: 760px;
+    margin: 0 auto 24px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ffffff;
+  }
+}
+
+.lookbook {
+  padding: 24px 24px 72px;
+
+  h2 {
+    font-size: 40px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    width: min(1100px, 100%);
+    margin: 0 auto;
+  }
 
   img {
     width: 100%;
-    height: 420px;
+    height: 360px;
     object-fit: cover;
+    background: #ffffff;
   }
 }
 
 .care {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 48px;
-  align-items: center;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 106px 24px 120px;
+  padding: 24px 24px 96px;
 
   h2 {
-    margin: 0 0 24px;
-    color: #000000;
-    font-family: var(--display-font), "Playfair Display", serif;
-    font-size: 56px;
-    font-weight: 700;
-    line-height: 1.4;
+    font-size: clamp(36px, 5vw, 56px);
   }
 
   p {
-    margin: 0;
-    max-width: 560px;
-    color: #000000;
-    font-family: "InriaSans", "Noto Sans", sans-serif;
-    font-size: 16px;
-    line-height: 22.4px;
+    max-width: 720px;
+    margin-bottom: 36px;
+    text-align: center;
   }
 
-  img {
+  :deep(.splide__slide) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+  }
+
+  :deep(.splide__slide img) {
     width: 100%;
-    height: 460px;
-    object-fit: cover;
+    height: min(68vh, 640px);
+    object-fit: contain;
+    background: #ffffff;
+  }
+
+  :deep(.splide:focus-visible) {
+    outline: 2px solid #3b302a;
+    outline-offset: 4px;
+  }
+
+  :deep(.splide__arrow) {
+    background: #d8cfc4;
+    opacity: 1;
+
+    svg {
+      fill: #3b302a;
+    }
+  }
+
+  :deep(.splide__pagination__page) {
+    background: #d8cfc4;
+    opacity: 1;
+  }
+
+  :deep(.splide__pagination__page.is-active) {
+    background: #3b302a;
+    transform: scale(1);
   }
 }
 
-@media (max-width: 949px) {
-  .band {
+@media (max-width: 800px) {
+  .lookbook__grid {
     grid-template-columns: 1fr 1fr;
-    width: calc(100% - 32px);
-    padding: 24px;
-  }
-
-  .care {
-    grid-template-columns: 1fr;
-    padding: 64px 24px;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero {
-    height: 520px;
-
-    p {
-      font-size: 18px;
-      line-height: 26px;
-    }
-  }
-
-  .intro {
-    padding: 64px 20px 48px;
-
-    h2 {
-      font-size: 36px;
-    }
-  }
-
-  .band {
-    grid-template-columns: 1fr;
 
     img {
       height: 240px;
     }
   }
+}
 
-  .care h2 {
-    font-size: 36px;
+@media (max-width: 640px) {
+  .intro {
+    padding: 64px 20px 40px;
+  }
+
+  .lookbook__grid {
+    grid-template-columns: 1fr;
+
+    img {
+      height: 320px;
+    }
   }
 }
 </style>

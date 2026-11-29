@@ -15,6 +15,9 @@ import bottomFooter from '@/components/common/bottomFooter.vue'
   <RouterView />
   <bottomFooter/>
 </template>
-<style scoped>
-
+<style>
+:root {
+  --body-font: "Montserrat", sans-serif;
+  background: #ffffff;
+}
 </style>
