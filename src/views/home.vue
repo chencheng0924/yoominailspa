@@ -99,7 +99,7 @@ const carouselOptions = {
 
 <style lang="scss" scoped>
 .page {
-  background: #ffffff;
+  background: #f7eae5;
   color: #3b302a;
 }
 
@@ -205,14 +205,14 @@ const carouselOptions = {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffffff;
+    background: #f7eae5;
   }
 
   :deep(.splide__slide img) {
     width: 100%;
     height: min(68vh, 640px);
     object-fit: contain;
-    background: #ffffff;
+    background: #f7eae5;
   }
 
   :deep(.splide:focus-visible) {

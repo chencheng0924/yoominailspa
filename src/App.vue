@@ -18,6 +18,6 @@ import bottomFooter from '@/components/common/bottomFooter.vue'
 <style>
 :root {
   --body-font: "Montserrat", sans-serif;
-  background: #ffffff;
+  background: #f7eae5;
 }
 </style>
