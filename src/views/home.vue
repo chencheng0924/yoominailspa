@@ -15,10 +15,10 @@ import img78 from '@/assets/img/newJpg/WechatIMG78.jpg'
 import img79 from '@/assets/img/newJpg/WechatIMG79.jpg'
 
 const priceLists = [
-  { src: img76, alt: 'Yoomi price list for body treatment, head spa, facial, and special combos' },
-  { src: img77, alt: 'Price details for body treatment and signature head spa' },
-  { src: img78, alt: 'Price details for detox head spa, follicle therapy, and signature facial' },
-  { src: img79, alt: 'Price details for hydrolifting and collagen facials' },
+  { src: img76, alt: 'Yoomi price list for body treatment, head spa, facial, and special combos', to: '/service' },
+  { src: img77, alt: 'Price details for body treatment and signature head spa', to: '/service' },
+  { src: img78, alt: 'Price details for detox head spa, follicle therapy, and signature facial', to: '/service' },
+  { src: img79, alt: 'Price details for hydrolifting and collagen facials', to: '/service' },
 ]
 
 const lookbook = [
@@ -69,12 +69,14 @@ const carouselOptions = {
       </p>
     </section>
 
+    <!--
     <section id="SERVICE" class="service" aria-label="Service">
       <h2>Service</h2>
-      <figure v-for="item in priceLists" :key="item.src">
+      <RouterLink v-for="item in priceLists" :key="item.src" :to="item.to" class="service__link">
         <img :src="item.src" :alt="item.alt">
-      </figure>
+      </RouterLink>
     </section>
+    -->
 
     <section id="LOOKBOOK" class="lookbook" aria-label="Lookbook">
       <h2>Lookbook</h2>
@@ -90,7 +92,10 @@ const carouselOptions = {
       </p>
       <Splide :options="carouselOptions" aria-label="All studio photos">
         <SplideSlide v-for="item in photos" :key="item.src">
-          <img :src="item.src" :alt="item.alt">
+          <RouterLink v-if="item.to" :to="item.to" class="service__link">
+            <img :src="item.src" :alt="item.alt">
+          </RouterLink>
+          <img v-else :src="item.src" :alt="item.alt">
         </SplideSlide>
       </Splide>
     </section>
@@ -150,9 +155,15 @@ const carouselOptions = {
     font-size: 40px;
   }
 
-  figure {
+  &__link {
+    display: block;
     max-width: 760px;
     margin: 0 auto 24px;
+
+    &:focus-visible {
+      outline: 2px solid #3b302a;
+      outline-offset: 4px;
+    }
   }
 
   img {
@@ -199,6 +210,10 @@ const carouselOptions = {
     max-width: 720px;
     margin-bottom: 36px;
     text-align: center;
+  }
+
+  :deep(.splide__slide a) {
+    display: block;
   }
 
   :deep(.splide__slide) {

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
 const router = useRouter()
+const route = useRoute()
 const optionList = [
   { id: 'HOME', label: 'Home' },
   { id: 'SERVICE', label: 'Service' },
@@ -11,23 +12,60 @@ const optionList = [
 ]
 const activeId = ref('HOME')
 
-const scrollTo = (id: string) => {
-  activeId.value = id
-  if (id === 'HOME') {
-    router.push('/')
-  }
+const currentId = computed(() => (route.path === '/service' ? 'SERVICE' : activeId.value))
 
+watch(
+  () => [route.path, route.hash],
+  () => {
+    if (route.path !== '/') return
+    if (route.hash === '#LOOKBOOK') activeId.value = 'LOOKBOOK'
+    else if (route.hash === '#CONTACT') activeId.value = 'CONTACT'
+    else activeId.value = 'HOME'
+  },
+  { immediate: true },
+)
+
+const scrollToId = (id: string) => {
   const element = document.getElementById(id)
   const header = document.querySelector('.site-header')
   const headerHeight = header ? header.getBoundingClientRect().height : 92
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (element) {
-    const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerHeight
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: reduce ? 'auto' : 'smooth',
-    })
+  if (!element) return
+  const offsetPosition = element.getBoundingClientRect().top + window.pageYOffset - headerHeight
+  window.scrollTo({
+    top: offsetPosition,
+    behavior: reduce ? 'auto' : 'smooth',
+  })
+}
+
+const scrollTo = (id: string) => {
+  if (id === 'SERVICE') {
+    router.push('/service')
+    return
   }
+
+  activeId.value = id
+
+  if (id === 'CONTACT') {
+    scrollToId(id)
+    return
+  }
+
+  if (id === 'HOME') {
+    if (route.path !== '/' || route.hash) {
+      router.push('/')
+      return
+    }
+    scrollToId(id)
+    return
+  }
+
+  if (route.path !== '/' || route.hash !== `#${id}`) {
+    router.push({ path: '/', hash: `#${id}` })
+    return
+  }
+
+  scrollToId(id)
 }
 </script>
 <template>
@@ -41,7 +79,7 @@ const scrollTo = (id: string) => {
         :key="link.id"
         type="button"
         class="nav-link"
-        :class="{ 'is-active': activeId === link.id }"
+        :class="{ 'is-active': currentId === link.id }"
         @click="scrollTo(link.id)"
       >
         {{ link.label }}
