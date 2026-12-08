@@ -1,6 +1,8 @@
 <script setup>
-import { onMounted } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { Splide, SplideSlide } from '@splidejs/vue-splide'
+import webVideo from '@/assets/webVideo.mp4'
+import mobileVideo from '@/assets/mobileVideo.mp4'
 import img47 from '@/assets/img/newJpg/WechatIMG47.jpg'
 import img69 from '@/assets/img/newJpg/WechatIMG69.jpg'
 import img70 from '@/assets/img/newJpg/WechatIMG70.jpg'
@@ -37,9 +39,26 @@ const photos = [
   ...priceLists,
 ]
 
+const isMobile = ref(false)
+let videoQuery
+
+const syncVideoSource = () => {
+  isMobile.value = videoQuery.matches
+}
+
+const heroVideo = computed(() => (isMobile.value ? mobileVideo : webVideo))
+
 onMounted(() => {
   const root = document.querySelector('.splide')
   if (root) root.tabIndex = 0
+
+  videoQuery = window.matchMedia('(max-width: 768px)')
+  syncVideoSource()
+  videoQuery.addEventListener('change', syncVideoSource)
+})
+
+onBeforeUnmount(() => {
+  videoQuery?.removeEventListener('change', syncVideoSource)
 })
 
 const carouselOptions = {
@@ -62,11 +81,18 @@ const carouselOptions = {
 
 <template>
   <div class="page">
-    <section id="HOME" class="intro">
+    <section id="HOME" class="intro" aria-label="Yoomi Nail and Spa">
       <h1>Yoomi Nail &amp; Spa</h1>
-      <p>
-        Escape the everyday at Yoomi Nail &amp; Spa, a tranquil sanctuary dedicated to your well-being. Nestled in Scarsdale, our salon provides a luxurious and rejuvenating experience. We pride ourselves on creating a serene atmosphere where you can relax and be pampered. Our skilled professionals are committed to using high-quality products to deliver exceptional results, ensuring every visit leaves you feeling refreshed and beautiful. Discover the perfect blend of elegance and tranquility for your hands and feet at our premier nail salon.
-      </p>
+      <video
+        :key="heroVideo"
+        class="intro__video"
+        :src="heroVideo"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      />
     </section>
 
     <!--
@@ -135,16 +161,30 @@ const carouselOptions = {
 }
 
 .intro {
-  max-width: 975px;
-  margin: 0 auto;
-  padding: 96px 24px 72px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: #3b302a;
 
   h1 {
-    font-size: clamp(36px, 5vw, 56px);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 
-  p {
-    max-width: 760px;
+  &__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: #3b302a;
   }
 }
 
@@ -265,11 +305,13 @@ const carouselOptions = {
   }
 }
 
-@media (max-width: 640px) {
-  .intro {
-    padding: 64px 20px 40px;
+@media (max-width: 768px) {
+  .intro__video {
+    aspect-ratio: 9 / 16;
   }
+}
 
+@media (max-width: 640px) {
   .lookbook__grid {
     grid-template-columns: 1fr;
 
