@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { Splide, SplideSlide } from '@splidejs/vue-splide'
 import webVideo from '@/assets/webVideo.mp4'
 import mobileVideo from '@/assets/mobileVideo.mp4'
@@ -11,6 +11,11 @@ import img72 from '@/assets/img/newJpg/WechatIMG72.jpg'
 import img73 from '@/assets/img/newJpg/WechatIMG73.jpg'
 import img74 from '@/assets/img/newJpg/WechatIMG74.jpg'
 import img75 from '@/assets/img/newJpg/WechatIMG75.jpg'
+import burgundyRoseNails from '@/assets/img/newJpg/burgundy-rose-nails.jpg'
+import pinkBowOmbreNails from '@/assets/img/newJpg/pink-bow-ombre-nails.jpg'
+import blueFlowerFrenchNails from '@/assets/img/newJpg/blue-flower-french-nails.jpg'
+import snowflakeGlitterNails from '@/assets/img/newJpg/snowflake-glitter-nails.jpg'
+import christmasTreeNails from '@/assets/img/newJpg/christmas-tree-nails.jpg'
 import img76 from '@/assets/img/newJpg/WechatIMG76.jpg'
 import img77 from '@/assets/img/newJpg/WechatIMG77.jpg'
 import img78 from '@/assets/img/newJpg/WechatIMG78.jpg'
@@ -31,6 +36,11 @@ const lookbook = [
   { src: img73, alt: 'Red, black, and animal-print nail art' },
   { src: img74, alt: 'Nail art photographed over a speckled cup' },
   { src: img75, alt: 'Pink chrome manicure' },
+  { src: burgundyRoseNails, alt: 'Burgundy chrome nails with pink roses' },
+  { src: pinkBowOmbreNails, alt: 'Pink ombre nails with a silver bow' },
+  { src: blueFlowerFrenchNails, alt: 'Blue French manicure with flower charms' },
+  { src: snowflakeGlitterNails, alt: 'Glitter nails with white snowflakes' },
+  { src: christmasTreeNails, alt: 'Holiday nails with a white Christmas tree' },
 ]
 
 const photos = [
@@ -39,14 +49,27 @@ const photos = [
   ...priceLists,
 ]
 
-const isMobile = ref(false)
+const heroVideo = ref('')
 let videoQuery
+let videoRequest = 0
+let videoObjectUrl = ''
 
-const syncVideoSource = () => {
-  isMobile.value = videoQuery.matches
+const isMp4 = (bytes) => {
+  if (bytes.byteLength < 12) return false
+  return new TextDecoder().decode(new Uint8Array(bytes, 4, 4)) === 'ftyp'
 }
 
-const heroVideo = computed(() => (isMobile.value ? mobileVideo : webVideo))
+const syncVideoSource = async () => {
+  const requestId = ++videoRequest
+  const assetUrl = videoQuery.matches ? mobileVideo : webVideo
+  const response = await fetch(assetUrl)
+  const bytes = await response.arrayBuffer()
+  if (requestId !== videoRequest || !isMp4(bytes)) return
+  const nextUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }))
+  if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl)
+  videoObjectUrl = nextUrl
+  heroVideo.value = nextUrl
+}
 
 onMounted(() => {
   const root = document.querySelector('.splide')
@@ -59,6 +82,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   videoQuery?.removeEventListener('change', syncVideoSource)
+  if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl)
 })
 
 const carouselOptions = {
@@ -84,6 +108,7 @@ const carouselOptions = {
     <section id="HOME" class="intro" aria-label="Yoomi Nail and Spa">
       <h1>Yoomi Nail &amp; Spa</h1>
       <video
+        v-if="heroVideo"
         :key="heroVideo"
         class="intro__video"
         :src="heroVideo"
