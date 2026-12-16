@@ -31,8 +31,8 @@
 
 <style lang="scss" scoped>
 .visit {
-  background: #333333;
-  color: #ffffff;
+  background: #fae2d6;
+  color: #3b302a;
   padding: 72px 40px 0;
 
   h2 {
@@ -67,7 +67,7 @@
     &:first-child {
       margin-top: 0;
     }
-    color: #ffffff;
+    color: #3b302a;
     font-family: "Playfair Display", serif;
     font-size: 20px;
     font-weight: 700;
@@ -78,7 +78,7 @@
   p,
   a {
     margin: 0;
-    color: #ffffff;
+    color: #3b302a;
     font-family: var(--body-font), "Montserrat", sans-serif;
     font-size: 16px;
     font-weight: 400;
@@ -103,7 +103,7 @@
     svg {
       width: 28px;
       height: 28px;
-      fill: #ffffff;
+      fill: #3b302a;
     }
   }
 

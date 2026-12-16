@@ -1,8 +1,7 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onMounted } from 'vue'
 import { Splide, SplideSlide } from '@splidejs/vue-splide'
-import webVideo from '@/assets/webVideo.mp4'
-import mobileVideo from '@/assets/mobileVideo.mp4'
+import banner from '@/assets/img/banner.jpg'
 import img47 from '@/assets/img/newJpg/WechatIMG47.jpg'
 import img69 from '@/assets/img/newJpg/WechatIMG69.jpg'
 import img70 from '@/assets/img/newJpg/WechatIMG70.jpg'
@@ -49,40 +48,9 @@ const photos = [
   ...priceLists,
 ]
 
-const heroVideo = ref('')
-let videoQuery
-let videoRequest = 0
-let videoObjectUrl = ''
-
-const isMp4 = (bytes) => {
-  if (bytes.byteLength < 12) return false
-  return new TextDecoder().decode(new Uint8Array(bytes, 4, 4)) === 'ftyp'
-}
-
-const syncVideoSource = async () => {
-  const requestId = ++videoRequest
-  const assetUrl = videoQuery.matches ? mobileVideo : webVideo
-  const response = await fetch(assetUrl)
-  const bytes = await response.arrayBuffer()
-  if (requestId !== videoRequest || !isMp4(bytes)) return
-  const nextUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }))
-  if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl)
-  videoObjectUrl = nextUrl
-  heroVideo.value = nextUrl
-}
-
 onMounted(() => {
   const root = document.querySelector('.splide')
   if (root) root.tabIndex = 0
-
-  videoQuery = window.matchMedia('(max-width: 768px)')
-  syncVideoSource()
-  videoQuery.addEventListener('change', syncVideoSource)
-})
-
-onBeforeUnmount(() => {
-  videoQuery?.removeEventListener('change', syncVideoSource)
-  if (videoObjectUrl) URL.revokeObjectURL(videoObjectUrl)
 })
 
 const carouselOptions = {
@@ -107,17 +75,7 @@ const carouselOptions = {
   <div class="page">
     <section id="HOME" class="intro" aria-label="Yoomi Nail and Spa">
       <h1>Yoomi Nail &amp; Spa</h1>
-      <video
-        v-if="heroVideo"
-        :key="heroVideo"
-        class="intro__video"
-        :src="heroVideo"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-      />
+      <img class="intro__banner" :src="banner" alt="Yoomi Nail and Spa">
     </section>
 
     <!--
@@ -203,13 +161,13 @@ const carouselOptions = {
     border: 0;
   }
 
-  &__video {
+  &__banner {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    background: #3b302a;
+    background: #fae2d6;
   }
 }
 
@@ -327,12 +285,6 @@ const carouselOptions = {
     img {
       height: 240px;
     }
-  }
-}
-
-@media (max-width: 768px) {
-  .intro__video {
-    aspect-ratio: 9 / 16;
   }
 }
 

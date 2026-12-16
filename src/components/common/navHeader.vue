@@ -96,7 +96,7 @@ const scrollTo = (id: string) => {
   align-items: center;
   height: 92px;
   padding: 0 28px;
-  background: #d8cfc4;
+  background: #fae2d6;
   gap: 12px;
 }
 
